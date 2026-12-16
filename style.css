@@ -1,0 +1,451 @@
+@font-face {
+    font-family: "InterVariable";
+    src: url("assets/InterVariable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Spirit";
+    src: url("assets/spirit.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: #000;
+    color: #fff;
+    font-family: "InterVariable", "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: 12px;
+    font-variant-ligatures: none;
+    -webkit-font-smoothing: antialiased;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    border: 0;
+    font: inherit;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ---------- Верхняя часть: вертикальное меню и кнопки ---------- */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: 100%;
+    height: 100vh;
+    padding-left: 32px;
+    pointer-events: none;
+}
+
+.side-rail {
+    position: relative;
+    top: 50%;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 80vh;
+    height: 64px;
+    padding: 0 20px;
+    background: #fff;
+    color: #000;
+    transform: translateY(-100%) translate(-50%) translateY(50%) rotate(90deg);
+    backface-visibility: hidden;
+    pointer-events: auto;
+}
+
+.side-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 444px;
+    height: 100%;
+}
+
+.side-nav__list {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.side-nav__item {
+    height: 100%;
+    margin-right: 25px;
+}
+
+.side-nav__item:last-child {
+    margin-right: 0;
+}
+
+.side-nav__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    color: #000;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: default;
+}
+
+.side-logo {
+    display: block;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    margin-top: -2px;
+    margin-left: 15px;
+    background: url("assets/logo.svg") center / contain no-repeat;
+    filter: invert(1);
+    transform: rotate(-90deg);
+}
+
+.top-actions {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    display: flex;
+    align-items: center;
+    pointer-events: auto;
+}
+
+.lang-wrap {
+    position: relative;
+    width: 70px;
+    height: 43px;
+}
+
+.lang-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 0 15px 0 0;
+    background: #fff;
+    color: #000;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.lang-box:hover {
+    background: #f3f3f3;
+}
+
+.lang-box:active {
+    background: #e6e6e6;
+}
+
+.lang-box::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    width: 8px;
+    height: 5px;
+    background: url("assets/lang-arrow.svg") center / contain no-repeat;
+    filter: invert(1);
+    transform: translateY(-50%);
+}
+
+.lang-wrap:hover .lang-box::after {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.lang-menu {
+    display: none;
+    position: absolute;
+    top: 43px;
+    left: 0;
+    z-index: 5;
+    width: 70px;
+    background: #fff;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+}
+
+.lang-wrap:hover .lang-menu {
+    display: block;
+}
+
+.lang-menu__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 43px;
+    background: #fff;
+    color: #000;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.lang-menu__item:hover,
+.lang-menu__item.is-selected {
+    background: #f3f3f3;
+}
+
+.top-action {
+    display: flex;
+    align-items: center;
+    height: 43px;
+    margin-left: 5px;
+    padding: 14px 17px 14px 20px;
+    background: #fff;
+    color: #000;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 15px;
+    text-transform: uppercase;
+}
+
+.top-action:hover {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+
+.top-action::after {
+    content: "";
+    width: 9px;
+    height: 9px;
+    margin-left: 6px;
+    background: url("assets/shop-link.svg") center / contain no-repeat;
+    filter: invert(1);
+}
+
+/* ---------- Контент ---------- */
+.content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.team {
+    position: relative;
+    width: 100%;
+    padding-right: 50%;
+}
+
+.team::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 0;
+    width: 50%;
+    height: 100%;
+    background-image: var(--team-bg, url("assets/team-bg.jpg"));
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.team__inner {
+    position: relative;
+    z-index: 1;
+    padding: 10vh 0 10vh 40%;
+    text-align: center;
+}
+
+.team__back {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 50px;
+    padding-left: 22px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.back-link::before {
+    content: "";
+    display: block;
+    width: 20px;
+    height: 10px;
+    margin-right: 10px;
+    background: url("assets/back-arrow.svg") center / contain no-repeat;
+}
+
+.members {
+    width: 100%;
+}
+
+.member {
+    height: auto;
+    min-height: 118px;
+    color: #fff;
+    text-align: left;
+}
+
+.member:hover {
+    background: #fff;
+    color: #000;
+}
+
+.member__head {
+    cursor: pointer;
+    height: 118px;
+    padding: 10px 70px 20px 22px;
+}
+
+.member.is-open .member__head {
+    background: #fff;
+    color: #000;
+}
+
+.member__nick {
+    font-family: "Spirit", sans-serif;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 66px;
+    text-transform: uppercase;
+}
+
+.member__name {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 22px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.member__body {
+    padding: 0 70px 30px 22px;
+    background: #000;
+    color: #fff;
+}
+
+.member__info {
+    margin-top: 30px;
+}
+
+.member__label {
+    margin-bottom: 10px;
+    color: rgba(255, 255, 255, 0.44);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 22px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.member__value {
+    font-size: 15px;
+    line-height: 28px;
+}
+
+.member__socials {
+    margin-top: 30px;
+}
+
+.member__icons {
+    display: flex;
+    margin: 0 -11px;
+}
+
+.member__social {
+    display: block;
+    width: 24px;
+    height: 20px;
+    margin: 0 11px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    cursor: pointer;
+}
+
+.member__social--twitter {
+    background-image: url("assets/twitter.svg");
+}
+
+.member__social--vk {
+    background-image: url("assets/vk.svg");
+}
+
+.member__social--instagram {
+    background-image: url("assets/instagram.svg");
+}
+
+.member__social--twitch {
+    background-image: url("assets/twitch.svg");
+}
+
+/* ---------- Подвал ---------- */
+.site-footer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 40px 40px;
+    color: rgba(255, 255, 255, 0.408);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.footer-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    white-space: nowrap;
+}
+
+.footer-nav a {
+    color: rgba(255, 255, 255, 0.408);
+}
+
+.footer-nav a:hover {
+    color: #fff;
+}
